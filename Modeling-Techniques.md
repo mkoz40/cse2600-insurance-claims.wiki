@@ -11,5 +11,3 @@
 ## Gradient Boosting
 
 <!-- TODO: Describe gradient boosting and explain why it suits this problem. -->
-
-[Final presentation (PDF)](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/presentation/CSE%202600%20Presentation.pdf)
