@@ -7,6 +7,15 @@ The dataset we used contained 54 variables and 100,000 observations. Our respons
 
 There were concerns with data leakage. For example, total claims paid was the product of claims count and average claim amount. Therefore, using an interaction term for these variables resulted in an R² of 1, which would be perfect if insurance companies knew how many claims a policyholder would file before the policy term started. Based on this finding, we decided to only use variables that could be known before reserves are set.
 
+
+| Predictor | Correlation with Total Claims Paid |
+|---|---|
+| annual_premium | 0.714 |
+| visits_last_year | 0.442 |
+| chronic_count | 0.366 |
+| risk_score | 0.308 |
+
+
 [Dataset and source](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/data/README.md)
 
 ## Preprocessing
