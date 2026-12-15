@@ -9,7 +9,7 @@ For our second modeling technique, we used a Gradient Boosting Machine (GBM), wh
 
 <!-- TODO: Explain both regression specifications and why linear regression is appropriate. -->
 
-[linear.py](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/src/linear.py) · [linear_improved.py](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/src/linear_improved.py)
+[linear.py](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/src/linear.py) · [linear_improved.py](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/src/linear_improved.py) · [gradient_boosting_model.py](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/src/gradient_boosting_model.py)
 
 ## Gradient Boosting
 
