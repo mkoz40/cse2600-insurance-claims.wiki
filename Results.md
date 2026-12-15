@@ -1,26 +1,23 @@
 # Results
 [Back to Home](https://github.com/mkoz40/cse2600-insurance-claims/wiki)
 
-To evaluate the performance of our models, we used five-fold cross-validation and compared their Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and R². We chose RMSE as our primary metric because it penalizes larger prediction errors more heavily, which is particularly important when estimating insurance reserves.
+The GBM was the most accurate model on every error metric, and the interactions model was the best linear model. The table compares all five models with 5-fold cross-validation. Once again, the GBM’s predictions were floored at 0 and the linear model’s were not, so the comparison is not perfect. 
 
-![Multiple Linear Regression Analysis](https://raw.githubusercontent.com/mkoz40/cse2600-insurance-claims/main/figures/mutiple%20linear%20regression%20analysis.png)
+| Metric | Null | Main Effects | Interactions | Full | GBM |
+|---|---:|---:|---:|---:|---:|
+| RMSE | 2,305.5 | 1,418.0 | 1,259.8 | 1,417.7 | 1,151.9 |
+| MSE | 5,315,162 | 2,010,805 | 1,587,157 | 2,009,966 | 1,326,810 |
+| MAE | 1,415.4 | 839.7 | 727.7 | 839.3 | 606.5 |
+| R-Squared | 0.000 | 0.622 | 0.701 | 0.622 | 0.750 |
+| Negative Predictions | 0 | 16,298 | 10,767 | 16,286 | 0 |
+| Training Time (s) | 0.038 | 0.061 | 0.075 | 0.627 | 410.276 |
 
-The residual plots demonstrate that prediction errors generally become more dispersed as predicted claim amounts increase. Although incorporating interaction and polynomial terms improved the performance of multiple linear regression, gradient boosting ultimately produced the most accurate predictions.
+The interaction and polynomial terms improved the linear model, raising R-squared from 0.622 to 0.701 and lowering RMSE from 1,418.0 to 1,259.8. This means that the effect of visits depends on health and usage, which the main effects model cannot capture. Adding every possible variable adds almost no benefits, showing that we were successful in using backward selection to remove insignificant variables and find where the main predictive information was. 
 
-Our best-performing linear regression model produced an RMSE of $1,259.80, while gradient boosting produced an RMSE of $1,151.90, representing approximately an 8.6% reduction. Additionally, gradient boosting reduced MAE by approximately 17% and achieved an R² of 0.750, explaining 75% of the variation in total claims paid.
+The GBM further lowered RMSE by 8.6% (1,151.9 versus 1,259.8) and MAE by 17% (606.5 versus 727.7) using the interaction model to compare it and raised the R-Squared to 0.750. As mentioned, the code for the GBM put a floor on the predictions of the GBM, giving it a significant advantage over the linear models, which predicted a negative amount on over 10% of records. 
 
-![Gradient Boosting Model](https://raw.githubusercontent.com/mkoz40/cse2600-insurance-claims/main/figures/cse%20gbm%202600.png)
+### GBM Performance Analysis
 
-Although multiple linear regression was easier to interpret and significantly faster to train, gradient boosting was ultimately our preferred modeling technique due to its superior predictive accuracy. Its ability to capture nonlinear relationships and interactions between predictors likely contributed to its improved performance, making it more suitable for estimating future insurance claim expenses.
-
-## Visualizations
-
-<!-- TODO: Select plots and explain what each shows. -->
-
-[Figures](https://github.com/mkoz40/cse2600-insurance-claims/tree/main/figures)
-
-## Evaluation Metrics
-
-<!-- TODO: Report metrics and distinguish the holdout split from cross-validation. -->
+![GBM Performance Analysis](https://raw.githubusercontent.com/mkoz40/cse2600-insurance-claims/main/figures/cse%20gbm%202600.png)
 
 [Final presentation (PDF)](https://github.com/mkoz40/cse2600-insurance-claims/blob/main/presentation/CSE%202600%20Presentation.pdf)
