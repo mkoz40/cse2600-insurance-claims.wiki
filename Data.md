@@ -7,6 +7,7 @@ The dataset we used contained 54 variables and 100,000 observations. Our respons
 
 There were concerns with data leakage. For example, total claims paid was the product of claims count and average claim amount. Therefore, using an interaction term for these variables resulted in an R² of 1, which would be perfect if insurance companies knew how many claims a policyholder would file before the policy term started. Based on this finding, we decided to only use variables that could be known before reserves are set.
 
+Annual premium has by far the strongest correlation with the target, followed by visits in the previous year, chronic condition count, and risk score.
 
 | Predictor | Correlation with Total Claims Paid |
 |---|---|
@@ -20,7 +21,7 @@ There were concerns with data leakage. For example, total claims paid was the pr
 
 ## Preprocessing
 
-Prior to actualizing our models, we had to ensure that all of the variables could be adequately leveraged. It was imperative that we correctly distinguish which variables were numerical versus categorical. Due to regression requiring purely numerical inputs, we converted selected categorical variables into dummy variables with one-hot encoding. In addition to this, excluding variables claims_count and avg_claim_amount was necessary due to potential data leakage they would introduce; they are directly related to our target variable. We also performed feature engineering when creating additional predictors such as visits_x_chronic, premium_x_visits, as well as visits_squared, which permitted us to examine more complex relationships.
+Prior to actualizing our models, we had to ensure that all of the variables could be adequately leveraged. The only variable with missing values was alcohol use frequency for about 30% of records. We set each of these to “missing” as there was no clear way to fill them in, and removing 30% of observations could have biased the coefficients and shrunk the sample. It was imperative that we correctly distinguish which variables were numerical versus categorical. Due to regression requiring purely numerical inputs, we converted selected categorical variables into dummy variables with one-hot encoding. In addition to this, excluding variables claims_count and avg_claim_amount was necessary due to the data leakage they would introduce; they are directly related to our target variable. This became apparent when a model including an interaction between the two variables had an R-Squared of 1. We obviously stopped here and called Travelers, because we solved reserving. After doing that, we removed those two variables along with all variables not known before reserves would be set for a period.  The dataset’s metadata said that the rest of the variables met this condition. We also performed feature engineering when creating additional predictors such as visits_x_chronic, premium_x_visits, as well as visits_squared, which permitted us to examine more complex relationships. 
 
 ## Relevance and Credibility
 
