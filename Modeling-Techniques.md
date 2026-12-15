@@ -1,4 +1,7 @@
 # Modeling Techniques
+For our first modeling technique, we used multiple linear regression to predict the total amount of insurance claims paid. Initially, we used annual premiums, visits in the previous year, and network tier as our predictors. We chose multiple linear regression because our response variable is continuous, and it provides a simple, interpretable baseline for evaluating more complex models. However, its assumption of linear relationships may limit its ability to accurately predict insurance payouts.
+
+For our second modeling technique, we used a Gradient Boosting Machine (GBM), which sequentially builds decision trees to correct errors made by previous trees. We chose gradient boosting because insurance payouts may depend on complex, nonlinear relationships and interactions between predictors. We also used five-fold cross-validation to tune our hyperparameters and reduce the risk of overfitting.
 
 [Back to Home](https://github.com/mkoz40/cse2600-insurance-claims/wiki)
 
