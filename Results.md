@@ -1,4 +1,6 @@
 # Results
+[Back to Home](https://github.com/mkoz40/cse2600-insurance-claims/wiki)
+
 To evaluate the performance of our models, we used five-fold cross-validation and compared their Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and R². We chose RMSE as our primary metric because it penalizes larger prediction errors more heavily, which is particularly important when estimating insurance reserves.
 
 ![Multiple Linear Regression Analysis](https://raw.githubusercontent.com/mkoz40/cse2600-insurance-claims/main/figures/mutiple%20linear%20regression%20analysis.png)
@@ -10,8 +12,6 @@ Our best-performing linear regression model produced an RMSE of $1,259.80, while
 ![Gradient Boosting Model](https://raw.githubusercontent.com/mkoz40/cse2600-insurance-claims/main/figures/cse%20gbm%202600.png)
 
 Although multiple linear regression was easier to interpret and significantly faster to train, gradient boosting was ultimately our preferred modeling technique due to its superior predictive accuracy. Its ability to capture nonlinear relationships and interactions between predictors likely contributed to its improved performance, making it more suitable for estimating future insurance claim expenses.
-
-[Back to Home](https://github.com/mkoz40/cse2600-insurance-claims/wiki)
 
 ## Visualizations
 
