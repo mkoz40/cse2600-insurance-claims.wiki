@@ -2,14 +2,6 @@
 
 [Back to Home](https://github.com/mkoz40/cse2600-insurance-claims/wiki)
 
-## What Worked
+As mentioned in class, prediction and inference run in opposite directions. The GBM is more accurate but also took 410 seconds to train the one model, compared to under one second for any of the regression models, as the process of building trees sequentially takes a long time. The GBM is also much harder to explain to non-technical audiences. The regression coefficients give the actual effect of changing a variable on claims, and the interaction model already explains about 70% of the variation in the dataset. In return, the GBM needs less data preparation for missing values and outliers, as well as handling non-linear relationships without having to specify them like in the interactions model. 
 
-One aspect of our research that went well was identifying and eliminating data leakage early in the modeling process. This allowed us to develop models that better reflected the information available to insurance companies when estimating future claim expenses. Additionally, incorporating interaction and polynomial terms improved our linear regression model, while gradient boosting further improved predictive accuracy.
-
-## Potential Improvements
-
-One area that could be improved is our ability to accurately predict larger insurance payouts. As demonstrated by our residual plots, prediction errors generally increased as predicted claim amounts increased. Additionally, approximately 37.7% of observations had no claims paid, making it difficult to accurately predict both zero and nonzero payouts. One potential solution would be to develop a two-stage model that first predicts whether a policyholder will receive a payout and then estimates the amount of that payout.
-
-## Future Research Questions
-
-Future research could explore whether other modeling techniques, such as random forests or generalized linear models, could improve predictive accuracy. We could also investigate how changes in healthcare costs, inflation, and policyholder behavior affect model performance over time. Finally, testing our models on additional insurance datasets would help determine whether our findings are generalizable to other policyholder populations.
+The best outcome from comparing the models is that they agree on what variables are important and their relationships to the response variable. That is, the annual premium’s relationship is linear, and the visits' relationship is quadratic. Also, the eight-variable model being only slightly worse than the full model makes us think that we did a good job finding the right predictors. 
