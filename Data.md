@@ -5,7 +5,7 @@
 
 The dataset we used contained 54 variables and 100,000 observations. Our response variable was total claims paid, while some of our important predictors included annual premiums, visits in the previous year, and network tier. These variables provide insight into a policyholder's healthcare utilization and insurance coverage.
 
-There were concerns with data leakage. For example, total claims paid was the product of claims count and average claim amount. Therefore, using an interaction term for these variables resulted in an R² of 1, which would be perfect if insurance companies knew how many claims a policyholder would file before the policy term started. Based on this finding, we decided to only use variables that could be known before reserves are set.
+Our biggest worry was data leakage. Total claims paid is the product of claim count and average claim amount, which became apparent when a model including an interaction between the two variables had an R-Squared of 1. We obviously stopped here and called Travelers, because we solved reserving. After doing that, we removed those two variables along with all variables not known before reserves would be set for a period.  The dataset’s metadata said that the rest of the variables met this condition. 
 
 Annual premium has by far the strongest correlation with the target, followed by visits in the previous year, chronic condition count, and risk score.
 
