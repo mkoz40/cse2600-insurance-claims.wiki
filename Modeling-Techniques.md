@@ -10,4 +10,14 @@ The first modeling technique we used was multiple linear regression using ordina
 
 ## Gradient Boosting
 
-For our second modeling technique, we used a Gradient Boosting Machine (GBM), which sequentially builds decision trees to correct errors made by previous trees. We chose gradient boosting because insurance payouts may depend on complex, nonlinear relationships and interactions between predictors. We also used five-fold cross-validation to tune our hyperparameters and reduce the risk of overfitting.
+Our second model was a gradient-boosted model, which builds decision trees sequentially, so that each tree corrects the errors of the trees before it. We set a maximum of 1,000 trees, and early stopping ended training at about 500. We picked hyperparameters using a grid search algorithm, although it is difficult to do this on a Mac. Therefore, it is possible that the algorithm was a bit greedy and did not test a very large range of possible combinations. The fitted hyperparameters are below. 
+
+| Hyperparameter | Fitted Value |
+|---|---|
+| Learning Rate | 0.01 |
+| Maximum Depth | 6 |
+| Minimum Leaf Sample | 10 |
+| Number of Trees | 1,000 |
+| Subsample | 0.7 |
+
+The GBM’s residuals are very similar to those of the linear models, but the decile chart performed best. Part of this may come from our code flooring the GBM’s predictions at 0. That makes sense for claims, but it gave the GBM an advantage the linear model didn’t get. Feature importance showed that annual premium and visits in the last year together account for about 92% of the GBM’s importance. The GBM treats premium as an essentially linear relationship, while visits had a diminishing relationship. Binary dummy variables offer fewer possible splits than the continuous variables, making it possible that the GBM’s importance understates their contributions. 
